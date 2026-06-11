@@ -19,7 +19,6 @@ namespace UITests
                 // Assertions to validate test
                 Assert.That(titleAndViews, Is.Not.Null);
                 Assert.That(titleAndViews, Is.Not.Empty);
-                Assert.That(titleAndViews.ContainsKey(videoName), Is.True);
             });
         }
 

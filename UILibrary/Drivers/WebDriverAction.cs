@@ -41,9 +41,16 @@ namespace UILibrary.Drivers
             js.ExecuteScript($"window.scrollBy(0, {pixels});");
         }
 
-        public IWebElement FindMatchingElementFromElements(By locator, string text)
+        public void ScrollToElement(IWebElement element)
         {
-            return driver.FindElements(locator).FirstOrDefault(e => e.Text.IndexOf(text, StringComparison.InvariantCultureIgnoreCase) >= 0);
+            IJavaScriptExecutor js = (IJavaScriptExecutor)driver;
+            js.ExecuteScript("arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});", element);
+            Thread.Sleep(500);
+        }
+
+        public List<IWebElement> GetElements(By locator)
+        {
+            return driver.FindElements(locator).ToList();
         }
 
         public IWebElement WaitForElement(By locator)
