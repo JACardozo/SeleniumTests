@@ -68,6 +68,11 @@ namespace UILibrary.Drivers
             });
         }
 
+        public bool WaitForUrlToContain(string urlPart)
+        {
+            return wait.Until(d => d.Url.Contains(urlPart, StringComparison.OrdinalIgnoreCase));
+        }
+
         public void Sleep(int milliseconds = 1000)
         {
             Thread.Sleep(milliseconds);

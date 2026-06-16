@@ -4,8 +4,10 @@ using OpenQA.Selenium;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using UILibrary.Components;
 using UILibrary.Drivers;
 using UILibrary.Pages;
+using UILibrary.Pages.Panel;
 
 namespace UITests
 {
@@ -15,8 +17,9 @@ namespace UITests
         protected IWebDriver driver;
         private IDriverFactory driverFactory;
         protected HomePage homePage;
-        protected SearchPage searchPage;
         protected VideoPage videoPage;
+        protected ShortsPage shortsPage;
+        protected SearchPage searchPage;
 
         internal void LoadDriverAndTest(TestWork testWork)
         {
@@ -38,15 +41,30 @@ namespace UITests
                 driverFactory.CloseDriver(driver);
             }
         }
-
-        protected Dictionary<string, int> GoToVideo(string videoName)
+        
+        protected Dictionary<string, int> GoToVideoPageAndGetTitleAndViews(string videoName)
         {
-            videoPage = homePage.TypeWordInSearchField(videoName)
-                                 .OpenVideo(videoName);
-
-            return videoPage.GetTitleAndViews();
+            videoPage = GoToVideo(videoName);
+            return GetTitleAndViews(videoPage);
         }
 
-        
+        protected VideoPage GoToVideo(string videoName) => homePage.TypeWordInSearchField(videoName).OpenVideo(videoName);
+
+        protected Dictionary<string, int> GetTitleAndViews(VideoPage videoPage) => videoPage.GetTitleAndViews();
+
+        protected string GoToReportingPage() => homePage.GoToReportingPage().GetReportingLabel();
+        protected bool IsNavigateToShortsPage() => homePage.GoToShorts().IsShortsPage();
+
+        protected int GetCountFromSearchPage(string videoName)
+        {
+            searchPage = homePage.TypeWordInSearchField(videoName);
+            return searchPage.GetResultCount();
+        }
+
+        protected bool IsLikeButtonVisibleInVideoPage(string videoName)
+        {
+            videoPage = GoToVideo(videoName);
+            return videoPage.IsLikeButtonVisible();
+        }
     }
 }

@@ -14,6 +14,8 @@ namespace UILibrary.Pages
         {
         }
 
+        public int GetResultCount() => action.GetElements(_videoTitleByElement).Count;
+
         public VideoPage OpenVideo(string videoName)
         {
             action.WaitForElement(_videoTitleByElement);

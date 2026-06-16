@@ -8,12 +8,14 @@ namespace UILibrary.Pages
     {
         protected IWebDriver driver;
         protected HeaderComponent headerComponent;
+        protected LeftPanelComponent leftPanelComponent;
         protected WebDriverAction action;
 
         public BasePage(IWebDriver driver)
         {
             this.driver = driver;
             headerComponent = new HeaderComponent(driver);
+            leftPanelComponent = new LeftPanelComponent(driver);
             action = new WebDriverAction(driver);
         }
     }
