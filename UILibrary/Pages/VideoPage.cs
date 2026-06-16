@@ -9,6 +9,7 @@ namespace UILibrary.Pages
         //private IWebDriver driver;
         private By titleLocator = By.CssSelector("div#title h1 yt-formatted-string");
         private By viewsLocator = By.CssSelector("yt-formatted-string#info span:first-child");
+        private By videoLikebutton = By.CssSelector("#top-row #actions .ytLikeButtonViewModelHost .ytSpecButtonShapeNextHost");
 
         public VideoPage(IWebDriver driver) : base(driver){ }
 
@@ -25,6 +26,9 @@ namespace UILibrary.Pages
                 { titleText, ParseViews(viewsText) }
             };
         }
+
+        public bool IsLikeButtonVisible() => action.WaitForElement(videoLikebutton).Displayed;
+        
 
         private int ParseViews(string viewsText)
         {
