@@ -20,19 +20,40 @@ namespace UILibrary.Drivers
 
         public void Click(By locator)
         {
-            wait.Until(d => d.FindElement(locator)).Click();
+            try
+            {
+                wait.Until(d => d.FindElement(locator)).Click();
+            }
+            catch (Exception ex)
+            {
+                throw new WebDriverActionException($"Failed to click element. Locator: '{locator}'", ex);
+            }
         }
 
         public void ClickOn(IWebElement webElement)
         {
-            webElement.Click();
+            try
+            {
+                webElement.Click();
+            }
+            catch (Exception ex)
+            {
+                throw new WebDriverActionException($"Failed to click on element: '{webElement?.TagName ?? "unknown"}'", ex);
+            }
         }
 
         public void Type(By locator, string text)
         {
-            IWebElement element = wait.Until(d => d.FindElement(locator));
-            element.Clear();
-            element.SendKeys(text);
+            try
+            {
+                IWebElement element = wait.Until(d => d.FindElement(locator));
+                element.Clear();
+                element.SendKeys(text);
+            }
+            catch (Exception ex)
+            {
+                throw new WebDriverActionException($"Failed to type '{text}' into element. Locator: '{locator}'", ex);
+            }
         }
 
         public void ScrollDown(int pixels = 500)
@@ -53,24 +74,61 @@ namespace UILibrary.Drivers
             return driver.FindElements(locator).ToList();
         }
 
+        public List<IWebElement> WaitForElements(By locator)
+        {
+            try
+            {
+                return wait.Until(d =>
+                {
+                    var elements = d.FindElements(locator).ToList();
+                    return elements.Count > 0 ? elements : null;
+                });
+            }
+            catch (Exception ex)
+            {
+                throw new WebDriverActionException($"No elements found after waiting. Locator: '{locator}'", ex);
+            }
+        }
+
         public IWebElement WaitForElement(By locator)
         {
-            return wait.Until(d => d.FindElement(locator));
+            try
+            {
+                return wait.Until(d => d.FindElement(locator));
+            }
+            catch (Exception ex)
+            {
+                throw new WebDriverActionException($"Element not found after waiting. Locator: '{locator}'", ex);
+            }
         }
 
         public string WaitForNonEmptyText(By locator)
         {
-            return wait.Until(d =>
+            try
             {
-                var el = d.FindElement(locator);
-                var text = el.Text?.Trim();
-                return !string.IsNullOrEmpty(text) ? text : null;
-            });
+                return wait.Until(d =>
+                {
+                    var el = d.FindElement(locator);
+                    var text = el.Text?.Trim();
+                    return !string.IsNullOrEmpty(text) ? text : null;
+                });
+            }
+            catch (Exception ex)
+            {
+                throw new WebDriverActionException($"Element found but text was empty or element not found. Locator: '{locator}'", ex);
+            }
         }
 
         public bool WaitForUrlToContain(string urlPart)
         {
-            return wait.Until(d => d.Url.Contains(urlPart, StringComparison.OrdinalIgnoreCase));
+            try
+            {
+                return wait.Until(d => d.Url.Contains(urlPart, StringComparison.OrdinalIgnoreCase));
+            }
+            catch (Exception ex)
+            {
+                throw new WebDriverActionException($"URL did not contain '{urlPart}' after waiting. Current URL: '{driver.Url}'", ex);
+            }
         }
 
         public void Sleep(int milliseconds = 1000)
@@ -80,12 +138,26 @@ namespace UILibrary.Drivers
 
         public void Submit(By locator)
         {
-            wait.Until(d => d.FindElement(locator)).Submit();
+            try
+            {
+                wait.Until(d => d.FindElement(locator)).Submit();
+            }
+            catch (Exception ex)
+            {
+                throw new WebDriverActionException($"Failed to submit element. Locator: '{locator}'", ex);
+            }
         }
 
         public string GetText(By locator)
         {
-            return wait.Until(d => d.FindElement(locator)).Text;
+            try
+            {
+                return wait.Until(d => d.FindElement(locator)).Text;
+            }
+            catch (Exception ex)
+            {
+                throw new WebDriverActionException($"Failed to get text from element. Locator: '{locator}'", ex);
+            }
         }
     }
 }

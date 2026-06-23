@@ -1,6 +1,5 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
-using System;
 
 namespace UILibrary.Drivers
 {
@@ -8,17 +7,12 @@ namespace UILibrary.Drivers
     {
         public IWebDriver CreateDriver(Browser browser)
         {
-            IWebDriver driver;
             switch (browser)
             {
                 case Browser.Chrome:
                 default:
-                    driver = BuildChrome();
-                    break;
+                    return BuildChrome();
             }
-            driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(30);
-
-            return driver;
         }
 
         public void CloseDriver(IWebDriver driver)
@@ -30,7 +24,14 @@ namespace UILibrary.Drivers
         private IWebDriver BuildChrome()
         {
             var options = new ChromeOptions();
-            options.AddArgument("--start-maximized");
+            options.AddArgument("--headless=new");
+            options.AddArgument("--window-size=1920,1080");
+            options.AddArgument("--disable-gpu");
+            options.AddArgument("--no-sandbox");
+            options.AddArgument("--disable-dev-shm-usage");
+            options.AddArgument("--disable-extensions");
+            options.AddArgument("--disable-popup-blocking");
+            options.AddArgument("--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36");
             return new ChromeDriver(options);
         }
     }

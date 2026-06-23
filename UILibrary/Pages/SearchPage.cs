@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.Sockets;
 
 namespace UILibrary.Pages
 {
@@ -10,11 +9,9 @@ namespace UILibrary.Pages
     {
         private By _videoTitleByElement = By.CssSelector("h3.ytLockupMetadataViewModelHeadingReset span");
 
-        public SearchPage(IWebDriver driver) : base(driver)
-        {
-        }
+        public SearchPage(IWebDriver driver) : base(driver) { }
 
-        public int GetResultCount() => action.GetElements(_videoTitleByElement).Count;
+        public int GetResultCount() => action.WaitForElements(_videoTitleByElement).Count;
 
         public VideoPage OpenVideo(string videoName)
         {
@@ -44,8 +41,5 @@ namespace UILibrary.Pages
 
             throw new Exception($"Video '{videoName}' not found after {maxAttempts} scroll attempts");
         }
-
-
-
     }
 }

@@ -1,0 +1,9 @@
+{
+  "allure": {
+    "directory": "allure-results",
+    "title": "YouTube UI Tests",
+    "links": [],
+    "broken_muted": false,
+    "failed_muted": false
+  }
+}

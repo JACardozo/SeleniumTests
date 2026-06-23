@@ -6,12 +6,11 @@ namespace UILibrary.Pages
 {
     public class VideoPage : BasePage
     {
-        //private IWebDriver driver;
         private By titleLocator = By.CssSelector("div#title h1 yt-formatted-string");
         private By viewsLocator = By.CssSelector("yt-formatted-string#info span:first-child");
         private By videoLikebutton = By.CssSelector("#top-row #actions .ytLikeButtonViewModelHost .ytSpecButtonShapeNextHost");
 
-        public VideoPage(IWebDriver driver) : base(driver){ }
+        public VideoPage(IWebDriver driver) : base(driver) { }
 
         public Dictionary<string, int> GetTitleAndViews()
         {
@@ -28,15 +27,13 @@ namespace UILibrary.Pages
         }
 
         public bool IsLikeButtonVisible() => action.WaitForElement(videoLikebutton).Displayed;
-        
 
         private int ParseViews(string viewsText)
         {
-            // handles "450 K visualizaciones" or "1.2M views"
             viewsText = viewsText.ToLower()
                 .Replace("visualizaciones", "")
                 .Replace("views", "")
-                .Replace("\u00a0", "")   // handles &nbsp;
+                .Replace("\u00a0", "")
                 .Replace(" ", "")
                 .Trim();
 

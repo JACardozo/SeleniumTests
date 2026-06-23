@@ -1,13 +1,17 @@
+using Allure.NUnit;
+using Allure.NUnit.Attributes;
 using NUnit.Framework;
-using System;
 using System.Collections.Generic;
-using UILibrary.Pages;
 
 namespace UITests
 {
+    [AllureNUnit]
+    [AllureSuite("YouTube UI Tests")]
     public class Tests : BaseTest
     {
         [Test]
+        [AllureFeature("Search")]
+        [AllureDescription("Validates that searching for a video returns a title and views")]
         public void TestSearchField()
         {
             LoadDriverAndTest(() =>
@@ -20,6 +24,8 @@ namespace UITests
         }
 
         [Test]
+        [AllureFeature("Navigation")]
+        [AllureDescription("Validates navigation to the Report History page")]
         public void TestGoReportingPage()
         {
             LoadDriverAndTest(() =>
@@ -30,6 +36,8 @@ namespace UITests
         }
 
         [Test]
+        [AllureFeature("Navigation")]
+        [AllureDescription("Validates navigation to the Shorts page via the left panel")]
         public void TestNavigateToShorts()
         {
             LoadDriverAndTest(() =>
@@ -40,6 +48,8 @@ namespace UITests
         }
 
         [Test]
+        [AllureFeature("Video")]
+        [AllureDescription("Validates that the Like button is visible on the video page")]
         public void TestVideoHasLikeButton()
         {
             LoadDriverAndTest(() =>
@@ -51,6 +61,8 @@ namespace UITests
         }
 
         [Test]
+        [AllureFeature("Search")]
+        [AllureDescription("Validates that the search functionality returns results")]
         public void TestSearchReturnsResults()
         {
             LoadDriverAndTest(() =>

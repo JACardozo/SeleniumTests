@@ -1,5 +1,6 @@
 using OpenQA.Selenium;
 using System;
+using UILibrary.Drivers;
 using UILibrary.Pages;
 using UILibrary.Pages.Panel;
 
@@ -7,30 +8,28 @@ namespace UILibrary.Components
 {
     public class LeftPanelComponent : BaseComponent
     {
-        private By leftPanelItemsLocator = By.Id("endpoint");
-
         public LeftPanelComponent(IWebDriver driver) : base(driver) { }
 
         private IWebElement GetItemByTitle(string title)
         {
-            return action.GetElements(leftPanelItemsLocator)
-                .Find(e => e.GetAttribute("title").Equals(title, StringComparison.OrdinalIgnoreCase));
+            By locator = By.CssSelector($"ytd-guide-renderer a.yt-simple-endpoint[title='{title}']");
+            return action.WaitForElement(locator);
         }
 
-        private IWebElement GetReportingButton() => GetItemByTitle("Report History");
-        private IWebElement GetHomeButton() => GetItemByTitle("Home");
+        private IWebElement GetItemByHref(string href)
+        {
+            By locator = By.CssSelector($"ytd-guide-renderer a.yt-simple-endpoint[href='{href}']");
+            return action.WaitForElement(locator);
+        }
+
+        private IWebElement GetReportingButton() => GetItemByHref("/reporthistory");
+        private IWebElement GetHomeButton() => GetItemByHref("/");
         private IWebElement GetShortsButton() => GetItemByTitle("Shorts");
 
         private TPage NavigateTo<TPage>(IWebElement button, Func<IWebDriver, TPage> pageFactory)
         {
             action.ClickOn(button);
             return pageFactory(driver);
-        }
-
-        public string GetReportingButtonLabel()
-        {
-            IWebElement button = GetReportingButton();
-            return button != null ? button.Text : string.Empty;
         }
 
         public ReportingPage GoToReportingPage() => NavigateTo(GetReportingButton(), d => new ReportingPage(d));
